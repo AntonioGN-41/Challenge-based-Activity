@@ -1,0 +1,135 @@
+/* Códice del Eclipse — tema gótico-moderno.
+   Claro: "Santuario Hakuba" (marfil, índigo, carmesí). Oscuro: "Eclipse Solar 2035" (carbón/púrpura, carmesí, plata, oro). */
+
+:root,
+[data-bs-theme="light"] {
+    --cx-bg: #f4f1e8;
+    --cx-surface: #fbf9f3;
+    --cx-ink: #1f2233;
+    --cx-indigo: #2f3b8f;
+    --cx-indigo-hover: #232d73;
+    --cx-crimson: #a4122f;
+    --cx-crimson-hover: #820e25;
+    --cx-accent: #a4122f;
+    --cx-gold: #8a6d1a;
+    --cx-nav: #1d2350;
+    --cx-border: #d8d2c0;
+
+    --bs-body-bg: var(--cx-bg);
+    --bs-body-color: var(--cx-ink);
+    --bs-border-color: var(--cx-border);
+    --bs-link-color: var(--cx-indigo);
+    --bs-link-hover-color: var(--cx-crimson);
+}
+
+[data-bs-theme="dark"] {
+    --cx-bg: #14101c;
+    --cx-surface: #1d1729;
+    --cx-ink: #e9e6f0;
+    --cx-indigo: #6f7bd6;
+    --cx-indigo-hover: #8a95e6;
+    --cx-crimson: #c0183a;
+    --cx-crimson-hover: #de2a4f;
+    --cx-accent: #d4af37;
+    --cx-gold: #d4af37;
+    --cx-nav: #0b0812;
+    --cx-border: #3a2f52;
+
+    --bs-body-bg: var(--cx-bg);
+    --bs-body-color: var(--cx-ink);
+    --bs-border-color: var(--cx-border);
+    --bs-link-color: #c9ced6;           /* plateado */
+    --bs-link-hover-color: var(--cx-gold);
+    --bs-secondary-color: #a79fbc;
+    --bs-tertiary-bg: #251d35;
+}
+
+body {
+    background: var(--cx-bg);
+    color: var(--cx-ink);
+    padding-top: 4.5rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+[data-bs-theme="dark"] body {
+    background-image: radial-gradient(ellipse at 85% -10%, rgba(192, 24, 58, .22), transparent 45%),
+                      radial-gradient(ellipse at 10% 110%, rgba(111, 123, 214, .12), transparent 50%);
+    background-attachment: fixed;
+}
+.main-content { flex: 1 0 auto; padding-top: 1.25rem; }
+
+h1, h2, h3, .navbar-brand, .page-title {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: .02em;
+}
+.page-title { color: var(--cx-accent); }
+[data-bs-theme="light"] .page-title { color: var(--cx-crimson); }
+
+/* Navbar */
+.navbar-codice {
+    background: var(--cx-nav);
+    border-bottom: 2px solid var(--cx-crimson);
+}
+.navbar-codice .navbar-brand { color: #f2f2f6; }
+.navbar-codice .nav-link { color: #c9ced6; }
+.navbar-codice .nav-link:hover,
+.navbar-codice .nav-link.active { color: #fff; }
+.navbar-codice .nav-link.active { border-bottom: 2px solid var(--cx-crimson); }
+.navbar-codice .navbar-toggler { border-color: rgba(255, 255, 255, .4); }
+.navbar-codice .navbar-toggler-icon { filter: invert(1); }
+.navbar-codice .btn-outline-light.active { background: var(--cx-crimson); border-color: var(--cx-crimson); color: #fff; }
+
+/* Tarjetas y tablas */
+.card { background: var(--cx-surface); border-color: var(--cx-border); }
+.filter-card { border-left: 4px solid var(--cx-crimson); }
+.table-codice { --bs-table-bg: var(--cx-surface); --bs-table-hover-bg: rgba(164, 18, 47, .07); }
+.table-codice thead th {
+    background: var(--cx-nav);
+    color: #e9e6f0;
+    border-bottom: 2px solid var(--cx-crimson);
+    white-space: nowrap;
+    font-weight: 600;
+}
+.link-creature { text-decoration: none; font-weight: 600; }
+.link-creature:hover { text-decoration: underline; }
+.breadcrumb { --bs-breadcrumb-divider-color: var(--cx-accent); }
+
+/* Botones */
+.btn-crimson { background: var(--cx-crimson); border-color: var(--cx-crimson); color: #fff; }
+.btn-crimson:hover, .btn-crimson:focus { background: var(--cx-crimson-hover); border-color: var(--cx-crimson-hover); color: #fff; }
+.btn-indigo { background: var(--cx-indigo); border-color: var(--cx-indigo); color: #fff; }
+.btn-indigo:hover, .btn-indigo:focus { background: var(--cx-indigo-hover); border-color: var(--cx-indigo-hover); color: #fff; }
+[data-bs-theme="dark"] .btn-indigo { color: #14101c; }
+[data-bs-theme="dark"] .btn-indigo:hover { color: #14101c; }
+
+/* Insignias */
+.badge-boss { background: var(--cx-gold); color: #1a1405; }
+.badge-rare { background: #7b2cbf; color: #fff; }
+.stars { color: #d9a400; white-space: nowrap; letter-spacing: 1px; }
+
+/* Paginación */
+.pagination { --bs-pagination-active-bg: var(--cx-crimson); --bs-pagination-active-border-color: var(--cx-crimson);
+              --bs-pagination-bg: var(--cx-surface); --bs-pagination-border-color: var(--cx-border); }
+
+/* Bloque SQL */
+.sql-box {
+    background: #12101a;
+    color: #e6d7a3;
+    border-left: 4px solid var(--cx-crimson);
+    border-radius: .375rem;
+    padding: .85rem 1rem;
+    font-size: .85rem;
+    overflow-x: auto;
+}
+
+.footer-codice { background: var(--cx-nav); color: #a79fbc; border-top: 2px solid var(--cx-crimson); }
+
+/* Formularios */
+.form-label { font-weight: 600; font-size: .9rem; }
+.was-validated .form-control:invalid, .form-control.is-invalid { border-color: var(--bs-danger); }
+
+@media (max-width: 575.98px) {
+    body { padding-top: 4rem; }
+    .table-codice { font-size: .875rem; }
+}
